@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "equestrian:friesian_horse",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/equestrian/friesian_horse"
+      },
+      "geometry": {
+        "default": "geometry.equestrian.friesian_horse"
+      },
+      "animations": {
+        "idle": "animation.equestrian.friesian_horse.idle",
+        "walk": "animation.equestrian.friesian_horse.walk",
+        "eat": "animation.equestrian.friesian_horse.eat",
+        "general": "controller.animation.equestrian.friesian_horse.general"
+      },
+      "scripts": {
+        "animate": ["general", {"eat": "query.is_eating"}]
+      },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": {
+        "base_color": "#1c1c1c",
+        "overlay_color": "#3a3a3a"
+      }
+    }
+  }
+}

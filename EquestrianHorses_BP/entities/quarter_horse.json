@@ -1,0 +1,138 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "equestrian:quarter_horse",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "spawn_category": "creature"
+    },
+    "component_groups": {
+      "equestrian:tamed": {
+        "minecraft:is_tamed": {},
+        "minecraft:saddleable": {
+          "saddle_item": "minecraft:saddle"
+        },
+        "minecraft:rideable": {
+          "seat_count": 1,
+          "family_types": ["player"],
+          "interact_text": "action.interact.ride",
+          "seats": {
+            "position": [0.0, 1.3, -0.2]
+          }
+        },
+        "minecraft:health": {
+          "value": 28,
+          "max": 28
+        },
+        "minecraft:movement": {
+          "value": 0.38
+        },
+        "minecraft:horse.jump_strength": {
+          "value": 1.3
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": ["equestrian_horse", "mob"]
+      },
+      "minecraft:collision_box": {
+        "width": 1.4,
+        "height": 1.6
+      },
+      "minecraft:health": {
+        "value": 24,
+        "max": 24
+      },
+      "minecraft:movement": {
+        "value": 0.28
+      },
+      "minecraft:navigation.walk": {
+        "can_path_over_water": false,
+        "avoid_water": true
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:despawn": {
+        "despawn_from_distance": {}
+      },
+      "minecraft:temptations": {
+        "items": ["minecraft:apple", "minecraft:golden_apple", "minecraft:wheat"]
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.panic": {
+        "priority": 1,
+        "speed_multiplier": 1.4
+      },
+      "minecraft:behavior.tempt": {
+        "priority": 2,
+        "speed_multiplier": 1.2
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 3,
+        "speed_multiplier": 0.8
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 4,
+        "look_distance": 8.0
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 5
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "test": "has_equipment",
+                "subject": "other",
+                "value": "minecraft:apple"
+              }
+            },
+            "give_item": true,
+            "interact_text": "action.interact.tame",
+            "tame_event": {
+              "event": "equestrian:on_tame",
+              "target": "self"
+            }
+          }
+        ]
+      },
+      "minecraft:leashable": {
+        "soft_distance": 4.0,
+        "hard_distance": 6.0,
+        "max_distance": 10.0
+      },
+      "minecraft:nameable": {},
+      "minecraft:knockback_resistance": {
+        "value": 0.6
+      },
+      "minecraft:follow_range": {
+        "value": 24
+      }
+    },
+    "events": {
+      "equestrian:on_tame": {
+        "add": {
+          "component_groups": ["equestrian:tamed"]
+        },
+        "queue_command": {
+          "command": "particle minecraft:heart_particle ~~~"
+        }
+      }
+    }
+  }
+}

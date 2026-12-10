@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "animation_controllers": {
+    "controller.animation.equestrian.friesian_horse.general": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            {"idle": "query.is_alive && !query.is_moving"},
+            {"walk": "query.is_moving"}
+          ],
+          "blend_transition": 0.2
+        }
+      }
+    }
+  }
+}

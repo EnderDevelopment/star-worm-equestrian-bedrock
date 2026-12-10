@@ -1,0 +1,37 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.equestrian.friesian_horse.idle": {
+      "loop": true,
+      "bones": {
+        "tail": {"rotation": ["math.cos(query.anim_time * 60) * 4", 0, 0]},
+        "head": {"rotation": ["math.cos(query.anim_time * 40) * 2", 0, 0]}
+      }
+    },
+    "animation.equestrian.friesian_horse.walk": {
+      "loop": true,
+      "bones": {
+        "leg_front_left": {"rotation": ["math.cos(query.anim_time * 380) * 40", 0, 0]},
+        "leg_front_right": {"rotation": ["math.cos(query.anim_time * 380 + 180) * 40", 0, 0]},
+        "leg_back_left": {"rotation": ["math.cos(query.anim_time * 380 + 180) * 40", 0, 0]},
+        "leg_back_right": {"rotation": ["math.cos(query.anim_time * 380) * 40", 0, 0]},
+        "tail": {"rotation": ["math.cos(query.anim_time * 190) * 8", 0, 0]},
+        "body": {"rotation": [0, 0, "math.cos(query.anim_time * 190) * 1.5"]}
+      }
+    },
+    "animation.equestrian.friesian_horse.eat": {
+      "loop": true,
+      "animation_length": 1.5,
+      "bones": {
+        "head": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.4": [45, 0, 0],
+            "0.9": [45, 0, 0],
+            "1.5": [0, 0, 0]
+          }
+        }
+      }
+    }
+  }
+}
